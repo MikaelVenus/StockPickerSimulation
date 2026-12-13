@@ -1,0 +1,32 @@
+# Stock Picker Testing: The Blind Time-Machine — Python Environment Requirements
+# Install after activating your virtual environment:
+#   pip install -r requirements.txt
+
+# --- Core Data & Quantitative Stack (Notebooks 01, 03, 04, 05, 06) ---
+numpy>=1.26.0
+pandas>=2.2.0
+scipy>=1.12.0
+pyarrow>=15.0.0
+duckdb>=1.0.0
+
+# --- Market Data & Web Ingestion (Notebook 01) ---
+yfinance>=0.2.40
+requests>=2.31.0
+lxml>=5.1.0
+html5lib>=1.1
+
+# --- Agentic AI & Schema Validation (Notebook 02) ---
+google-genai>=1.0.0
+pydantic>=2.6.0
+python-dotenv>=1.0.1
+openpyxl>=3.1.2
+
+# --- Visualization & Interactive Notebook Prototype (Notebooks 05, 06, 07) ---
+matplotlib>=3.8.0
+plotly>=5.20.0
+jupyter>=1.0.0
+ipykernel>=6.29.0
+ipywidgets>=8.1.2
+
+# --- Final Web Application Layer (app/) ---
+streamlit>=1.35.0
