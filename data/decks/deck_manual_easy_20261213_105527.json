@@ -1,0 +1,325 @@
+{
+  "deck_id": "deck_manual_easy_20261213_105527",
+  "created_at": "2026-12-13T10:55:27",
+  "source_path": "path_b_manual_sheets",
+  "difficulty_tier": "easy",
+  "total_cards": 4,
+  "cards": [
+    {
+      "hidden_metadata": {
+        "card_id": "CARD_001",
+        "ticker": "LIN",
+        "company_name": "Linde plc",
+        "sector_etf": "XLB",
+        "as_of_date": "2025-06-30",
+        "difficulty_tier": "easy",
+        "deck_batch_id": "manual_easy_20261213_105527"
+      },
+      "card_profile": {
+        "sector": "Diversified",
+        "sub_industry": "Industrial Gases",
+        "market_cap_tier": "Mega-Cap ($200B+)",
+        "popularity_score": 78,
+        "popularity_tier": "Household Consensus"
+      },
+      "pit_fundamentals": {
+        "filing_date": "2025-03-01",
+        "pe_ratio": 32.46,
+        "forward_pe": null,
+        "peg_ratio": 1.15,
+        "peg_display": "1.15x",
+        "de_ratio": 0.59,
+        "fcf_yield_pct": 2.31,
+        "roe_pct": 17.23,
+        "roic_pct": 12.16,
+        "gross_margin_pct": 48.06,
+        "operating_margin_pct": 26.04,
+        "rev_growth_3y_pct": -0.54,
+        "eps_growth_3y_pct": 28.33,
+        "dividend_yield_pct": 1.25
+      },
+      "trailing_growth_pct": {
+        "stock": {
+          "5Y": 134.22,
+          "3Y": 71.08,
+          "1Y": 8.26,
+          "6M": 13.07,
+          "3M": 1.08
+        },
+        "latest_sector": {
+          "5Y": 71.72,
+          "3Y": 25.91,
+          "1Y": 1.39,
+          "6M": 5.82,
+          "3M": 2.65
+        },
+        "stock_vs_sector_spread": {
+          "5Y": 62.5,
+          "3Y": 45.17,
+          "1Y": 6.87,
+          "6M": 7.25,
+          "3M": -1.57
+        },
+        "spy_benchmark": {
+          "5Y": 113.69,
+          "3Y": 69.09,
+          "1Y": 14.94,
+          "6M": 5.66,
+          "3M": 10.78
+        },
+        "qqq_benchmark": {
+          "5Y": 126.79,
+          "3Y": 99.4,
+          "1Y": 15.79,
+          "6M": 7.27,
+          "3M": 17.77
+        }
+      },
+      "ai_narrative": {
+        "anonymized_backstory": "A large-cap industry leader generating resilient free cash flow from recurring enterprise demand.",
+        "market_sentiment_tag": "Constructive",
+        "bull_case": "Strong operating margins and disciplined capital returns support steady compounding.",
+        "bear_case": "Valuation multiple leaves limited margin of safety if sector growth decelerates.",
+        "round_shift_summary": null
+      },
+      "leakage_audit_passed": true
+    },
+    {
+      "hidden_metadata": {
+        "card_id": "CARD_002",
+        "ticker": "BRK-B",
+        "company_name": "Berkshire Hathaway Inc.",
+        "sector_etf": "XLF",
+        "as_of_date": "2025-06-30",
+        "difficulty_tier": "easy",
+        "deck_batch_id": "manual_easy_20261213_105527"
+      },
+      "card_profile": {
+        "sector": "Diversified",
+        "sub_industry": "Multi-Sector Holdings",
+        "market_cap_tier": "Small-Cap (<$2B)",
+        "popularity_score": 78,
+        "popularity_tier": "Household Consensus"
+      },
+      "pit_fundamentals": {
+        "filing_date": "2025-03-01",
+        "pe_ratio": 0.01,
+        "forward_pe": null,
+        "peg_ratio": null,
+        "peg_display": "N/M (Flat/Neg EPS Growth)",
+        "de_ratio": 0.19,
+        "fcf_yield_pct": 1583.41,
+        "roe_pct": 13.7,
+        "roic_pct": 12.57,
+        "gross_margin_pct": null,
+        "operating_margin_pct": 27.24,
+        "rev_growth_3y_pct": 34.58,
+        "eps_growth_3y_pct": -7.29,
+        "dividend_yield_pct": 0.0
+      },
+      "trailing_growth_pct": {
+        "stock": {
+          "5Y": 172.92,
+          "3Y": 75.05,
+          "1Y": 19.41,
+          "6M": 7.43,
+          "3M": -8.79
+        },
+        "latest_sector": {
+          "5Y": 149.91,
+          "3Y": 73.21,
+          "1Y": 29.31,
+          "6M": 9.24,
+          "3M": 5.5
+        },
+        "stock_vs_sector_spread": {
+          "5Y": 23.01,
+          "3Y": 1.84,
+          "1Y": -9.9,
+          "6M": -1.81,
+          "3M": -14.29
+        },
+        "spy_benchmark": {
+          "5Y": 113.69,
+          "3Y": 69.09,
+          "1Y": 14.94,
+          "6M": 5.66,
+          "3M": 10.78
+        },
+        "qqq_benchmark": {
+          "5Y": 126.79,
+          "3Y": 99.4,
+          "1Y": 15.79,
+          "6M": 7.27,
+          "3M": 17.77
+        }
+      },
+      "ai_narrative": {
+        "anonymized_backstory": "A large-cap industry leader generating resilient free cash flow from recurring enterprise demand.",
+        "market_sentiment_tag": "Constructive",
+        "bull_case": "Strong operating margins and disciplined capital returns support steady compounding.",
+        "bear_case": "Valuation multiple leaves limited margin of safety if sector growth decelerates.",
+        "round_shift_summary": null
+      },
+      "leakage_audit_passed": true
+    },
+    {
+      "hidden_metadata": {
+        "card_id": "CARD_003",
+        "ticker": "BA",
+        "company_name": "Boeing Co.",
+        "sector_etf": "XLI",
+        "as_of_date": "2025-06-30",
+        "difficulty_tier": "easy",
+        "deck_batch_id": "manual_easy_20261213_105527"
+      },
+      "card_profile": {
+        "sector": "Diversified",
+        "sub_industry": "Aerospace & Defense",
+        "market_cap_tier": "Large-Cap ($10B-$200B)",
+        "popularity_score": 42,
+        "popularity_tier": "Mainstream Institutional"
+      },
+      "pit_fundamentals": {
+        "filing_date": "2025-03-01",
+        "pe_ratio": null,
+        "forward_pe": null,
+        "peg_ratio": null,
+        "peg_display": "N/M (Negative Earnings)",
+        "de_ratio": null,
+        "fcf_yield_pct": -11.3,
+        "roe_pct": null,
+        "roic_pct": -23.44,
+        "gross_margin_pct": -2.99,
+        "operating_margin_pct": -16.27,
+        "rev_growth_3y_pct": -0.07,
+        "eps_growth_3y_pct": null,
+        "dividend_yield_pct": 0.0
+      },
+      "trailing_growth_pct": {
+        "stock": {
+          "5Y": 16.2,
+          "3Y": 49.84,
+          "1Y": 15.12,
+          "6M": 18.68,
+          "3M": 22.86
+        },
+        "latest_sector": {
+          "5Y": 132.96,
+          "3Y": 75.68,
+          "1Y": 22.8,
+          "6M": 12.51,
+          "3M": 12.89
+        },
+        "stock_vs_sector_spread": {
+          "5Y": -116.76,
+          "3Y": -25.84,
+          "1Y": -7.68,
+          "6M": 6.17,
+          "3M": 9.97
+        },
+        "spy_benchmark": {
+          "5Y": 113.69,
+          "3Y": 69.09,
+          "1Y": 14.94,
+          "6M": 5.66,
+          "3M": 10.78
+        },
+        "qqq_benchmark": {
+          "5Y": 126.79,
+          "3Y": 99.4,
+          "1Y": 15.79,
+          "6M": 7.27,
+          "3M": 17.77
+        }
+      },
+      "ai_narrative": {
+        "anonymized_backstory": "An established operator navigating cyclical demand shifts while restructuring its cost base.",
+        "market_sentiment_tag": "Skeptical",
+        "bull_case": "Discounted valuation relative to historical averages offers turnaround upside.",
+        "bear_case": "Elevated competition and slower recent revenue growth weigh on investor confidence.",
+        "round_shift_summary": null
+      },
+      "leakage_audit_passed": true
+    },
+    {
+      "hidden_metadata": {
+        "card_id": "CARD_004",
+        "ticker": "BAC",
+        "company_name": "Bank of America Corp.",
+        "sector_etf": "XLF",
+        "as_of_date": "2025-06-30",
+        "difficulty_tier": "easy",
+        "deck_batch_id": "manual_easy_20261213_105527"
+      },
+      "card_profile": {
+        "sector": "Diversified",
+        "sub_industry": "Diversified Banks",
+        "market_cap_tier": "Mega-Cap ($200B+)",
+        "popularity_score": 42,
+        "popularity_tier": "Mainstream Institutional"
+      },
+      "pit_fundamentals": {
+        "filing_date": "2025-03-01",
+        "pe_ratio": 12.28,
+        "forward_pe": null,
+        "peg_ratio": 8.39,
+        "peg_display": "8.39x",
+        "de_ratio": 1.11,
+        "fcf_yield_pct": -2.66,
+        "roe_pct": 9.18,
+        "roic_pct": null,
+        "gross_margin_pct": null,
+        "operating_margin_pct": null,
+        "rev_growth_3y_pct": 5.58,
+        "eps_growth_3y_pct": 1.46,
+        "dividend_yield_pct": 2.87
+      },
+      "trailing_growth_pct": {
+        "stock": {
+          "5Y": 130.11,
+          "3Y": 62.48,
+          "1Y": 21.9,
+          "6M": 9.09,
+          "3M": 14.06
+        },
+        "latest_sector": {
+          "5Y": 149.91,
+          "3Y": 73.21,
+          "1Y": 29.31,
+          "6M": 9.24,
+          "3M": 5.5
+        },
+        "stock_vs_sector_spread": {
+          "5Y": -19.8,
+          "3Y": -10.73,
+          "1Y": -7.41,
+          "6M": -0.15,
+          "3M": 8.56
+        },
+        "spy_benchmark": {
+          "5Y": 113.69,
+          "3Y": 69.09,
+          "1Y": 14.94,
+          "6M": 5.66,
+          "3M": 10.78
+        },
+        "qqq_benchmark": {
+          "5Y": 126.79,
+          "3Y": 99.4,
+          "1Y": 15.79,
+          "6M": 7.27,
+          "3M": 17.77
+        }
+      },
+      "ai_narrative": {
+        "anonymized_backstory": "An established operator navigating cyclical demand shifts while restructuring its cost base.",
+        "market_sentiment_tag": "Skeptical",
+        "bull_case": "Discounted valuation relative to historical averages offers turnaround upside.",
+        "bear_case": "Elevated competition and slower recent revenue growth weigh on investor confidence.",
+        "round_shift_summary": null
+      },
+      "leakage_audit_passed": true
+    }
+  ]
+}
