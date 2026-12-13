@@ -1,0 +1,34 @@
+====================================================================
+PROMPT 1 OF 2 — SAVE OUTPUT AS: sheet_01_easy.csv (or .xlsx)
+Mode: EASY | Accuracy: HIGH | Target Date: 2025-06-30
+Act as a Financial Historian and Red-Team Anonymizer.
+Generate a clean table (ready to Export to Google Sheets) for ONLY these 10 US stocks as of 2025-06-30:
+Tickers: LIN, BRK-B, BA, BAC, COST, WMT, AMT, AAPL, XOM, GOOGL
+
+EXACT REQUIRED COLUMNS:
+ticker | as_of_date | popularity_score | anonymized_backstory | market_sentiment_tag | bull_case | bear_case
+
+STRICT RULES:
+1. Point-in-Time Only: Write strictly from the perspective of 2025-06-30. ZERO hints of future performance.
+2. Zero Identity Leaks: NEVER mention the company name, ticker, CEO, headquarters city, or flagship product names in the backstory, bull_case, or bear_case.
+3. Popularity Score: Integer 1-100 representing how crowded/well-known the stock was on 2025-06-30.
+4. Do NOT include these previously played cases: None
+5. Do NOT invent stock prices or trailing returns (our local Python engine will inject verified prices).
+
+
+====================================================================
+PROMPT 2 OF 2 — SAVE OUTPUT AS: sheet_02_easy.csv (or .xlsx)
+Mode: EASY | Accuracy: HIGH | Target Date: 2025-06-30
+Act as a Financial Historian and Red-Team Anonymizer.
+Generate a clean table (ready to Export to Google Sheets) for ONLY these 10 US stocks as of 2025-06-30:
+Tickers: AMZN, V, TSLA, CVX, KO, UNP, META, NFLX, MSFT, DIS
+
+EXACT REQUIRED COLUMNS:
+ticker | as_of_date | popularity_score | anonymized_backstory | market_sentiment_tag | bull_case | bear_case
+
+STRICT RULES:
+1. Point-in-Time Only: Write strictly from the perspective of 2025-06-30. ZERO hints of future performance.
+2. Zero Identity Leaks: NEVER mention the company name, ticker, CEO, headquarters city, or flagship product names in the backstory, bull_case, or bear_case.
+3. Popularity Score: Integer 1-100 representing how crowded/well-known the stock was on 2025-06-30.
+4. Do NOT include these previously played cases: None
+5. Do NOT invent stock prices or trailing returns (our local Python engine will inject verified prices).
