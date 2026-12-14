@@ -382,5 +382,13 @@
     "slippage_usd": 113.49,
     "tax_usd": 3085.21,
     "turnover_usd": 227032.27
+  },
+  "monte_carlo_report_path": "data\\monte_carlo\\session_20261214_211905_mc_report.json",
+  "monte_carlo_headline": {
+    "return_percentile": 100.0,
+    "return_p_value": 1.0,
+    "sharpe_percentile": 100.0,
+    "passed_strict_skill_gate": false,
+    "skill_grade": "B \u2014 Upper Quartile (Promising Edge, Not Yet Significant)"
   }
 }

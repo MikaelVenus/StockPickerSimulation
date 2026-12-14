@@ -1,0 +1,343 @@
+{
+  "session_id": "session_20261214_213154",
+  "player_name": "PM_Candidate_01",
+  "deck_id": "deck_manual_easy_20261214_210720",
+  "difficulty_tier": "easy",
+  "friction_config": {
+    "initial_cash": 100000.0,
+    "commission_rate": 0.0015,
+    "min_commission_usd": 1.0,
+    "platform_vat_rate": 0.07,
+    "slippage_bps": 5.0,
+    "short_term_tax_rate": 0.2,
+    "long_term_tax_rate": 0.15
+  },
+  "card_to_ticker": {
+    "CARD_001": "LIN",
+    "CARD_002": "BRK-B",
+    "CARD_003": "BA",
+    "CARD_004": "BAC",
+    "CARD_005": "COST",
+    "CARD_006": "WMT"
+  },
+  "decisions": [
+    {
+      "round": 1,
+      "date": "2023-06-30",
+      "card_weights": {
+        "CARD_001": 0.3,
+        "CARD_002": 0.15,
+        "CARD_005": 0.2,
+        "CARD_006": 0.25
+      },
+      "rationale": "Round 1 allocation decision.",
+      "active_equity_usd": 99810.57,
+      "shadow_equity_usd": 99810.57
+    },
+    {
+      "round": 2,
+      "date": "2024-06-30",
+      "card_weights": {
+        "CARD_001": 0.3,
+        "CARD_002": 0.15,
+        "CARD_005": 0.2,
+        "CARD_006": 0.25
+      },
+      "rationale": "Round 2 allocation decision.",
+      "active_equity_usd": 127502.33,
+      "shadow_equity_usd": 127953.38
+    },
+    {
+      "round": 3,
+      "date": "2025-01-15",
+      "card_weights": {
+        "CARD_001": 0.3,
+        "CARD_002": 0.15,
+        "CARD_005": 0.2,
+        "CARD_006": 0.25
+      },
+      "rationale": "Round 3 allocation decision.",
+      "active_equity_usd": 142352.73,
+      "shadow_equity_usd": 144129.66
+    }
+  ],
+  "active_equity_history": [
+    {
+      "date": "2023-06-30",
+      "cash_usd": 9855.55,
+      "holdings_usd": 89955.02,
+      "total_equity_usd": 99810.57,
+      "net_return_pct": -0.19,
+      "cum_friction_and_tax_usd": 189.43
+    },
+    {
+      "date": "2024-06-30",
+      "cash_usd": 12346.65,
+      "holdings_usd": 115155.68,
+      "total_equity_usd": 127502.33,
+      "net_return_pct": 27.5,
+      "cum_friction_and_tax_usd": 640.48
+    },
+    {
+      "date": "2025-01-15",
+      "cash_usd": 13753.98,
+      "holdings_usd": 128598.75,
+      "total_equity_usd": 142352.73,
+      "net_return_pct": 42.35,
+      "cum_friction_and_tax_usd": 1178.53
+    },
+    {
+      "date": "2025-06-30",
+      "cash_usd": 13753.98,
+      "holdings_usd": 139152.77,
+      "total_equity_usd": 152906.75,
+      "net_return_pct": 52.91,
+      "cum_friction_and_tax_usd": 1178.53
+    }
+  ],
+  "shadow_equity_history": [
+    {
+      "date": "2023-06-30",
+      "cash_usd": 9855.55,
+      "holdings_usd": 89955.02,
+      "total_equity_usd": 99810.57,
+      "net_return_pct": -0.19,
+      "cum_friction_and_tax_usd": 189.43
+    },
+    {
+      "date": "2024-06-30",
+      "cash_usd": 9855.55,
+      "holdings_usd": 118097.83,
+      "total_equity_usd": 127953.38,
+      "net_return_pct": 27.95,
+      "cum_friction_and_tax_usd": 189.43
+    },
+    {
+      "date": "2025-01-15",
+      "cash_usd": 9855.55,
+      "holdings_usd": 134274.11,
+      "total_equity_usd": 144129.66,
+      "net_return_pct": 44.13,
+      "cum_friction_and_tax_usd": 189.43
+    },
+    {
+      "date": "2025-06-30",
+      "cash_usd": 9855.55,
+      "holdings_usd": 145036.03,
+      "total_equity_usd": 154891.58,
+      "net_return_pct": 54.89,
+      "cum_friction_and_tax_usd": 189.43
+    }
+  ],
+  "active_trade_log": [
+    {
+      "date": "2023-06-30",
+      "side": "BUY",
+      "ticker": "BRK-B",
+      "shares": 43.966287,
+      "gross_usd": 15000.0,
+      "commission_usd": 22.5,
+      "vat_usd": 1.58,
+      "slippage_usd": 7.5,
+      "realized_pnl_usd": 0.0,
+      "tax_usd": 0.0
+    },
+    {
+      "date": "2023-06-30",
+      "side": "BUY",
+      "ticker": "COST",
+      "shares": 39.854826,
+      "gross_usd": 20000.0,
+      "commission_usd": 30.0,
+      "vat_usd": 2.1,
+      "slippage_usd": 10.0,
+      "realized_pnl_usd": 0.0,
+      "tax_usd": 0.0
+    },
+    {
+      "date": "2023-06-30",
+      "side": "BUY",
+      "ticker": "LIN",
+      "shares": 82.284993,
+      "gross_usd": 30000.0,
+      "commission_usd": 45.0,
+      "vat_usd": 3.15,
+      "slippage_usd": 14.99,
+      "realized_pnl_usd": 0.0,
+      "tax_usd": 0.0
+    },
+    {
+      "date": "2023-06-30",
+      "side": "BUY",
+      "ticker": "WMT",
+      "shares": 494.916503,
+      "gross_usd": 25000.0,
+      "commission_usd": 37.5,
+      "vat_usd": 2.63,
+      "slippage_usd": 12.49,
+      "realized_pnl_usd": 0.0,
+      "tax_usd": 0.0
+    },
+    {
+      "date": "2024-06-30",
+      "side": "SELL",
+      "ticker": "COST",
+      "shares": 8.470785,
+      "gross_usd": 6903.66,
+      "commission_usd": 10.36,
+      "vat_usd": 0.72,
+      "slippage_usd": 3.45,
+      "realized_pnl_usd": 2652.84,
+      "tax_usd": 397.93
+    },
+    {
+      "date": "2024-06-30",
+      "side": "SELL",
+      "ticker": "WMT",
+      "shares": 11.528795,
+      "gross_usd": 762.54,
+      "commission_usd": 1.14,
+      "vat_usd": 0.08,
+      "slippage_usd": 0.38,
+      "realized_pnl_usd": 180.18,
+      "tax_usd": 27.03
+    },
+    {
+      "date": "2024-06-30",
+      "side": "BUY",
+      "ticker": "BRK-B",
+      "shares": 3.212559,
+      "gross_usd": 1307.52,
+      "commission_usd": 1.96,
+      "vat_usd": 0.14,
+      "slippage_usd": 0.65,
+      "realized_pnl_usd": 0.0,
+      "tax_usd": 0.0
+    },
+    {
+      "date": "2024-06-30",
+      "side": "BUY",
+      "ticker": "LIN",
+      "shares": 8.051248,
+      "gross_usd": 3422.72,
+      "commission_usd": 5.13,
+      "vat_usd": 0.36,
+      "slippage_usd": 1.71,
+      "realized_pnl_usd": 0.0,
+      "tax_usd": 0.0
+    },
+    {
+      "date": "2025-01-15",
+      "side": "SELL",
+      "ticker": "BRK-B",
+      "shares": 0.432611,
+      "gross_usd": 198.26,
+      "commission_usd": 1.0,
+      "vat_usd": 0.07,
+      "slippage_usd": 0.1,
+      "realized_pnl_usd": 50.66,
+      "tax_usd": 7.6
+    },
+    {
+      "date": "2025-01-15",
+      "side": "SELL",
+      "ticker": "WMT",
+      "shares": 85.241523,
+      "gross_usd": 7644.26,
+      "commission_usd": 11.47,
+      "vat_usd": 0.8,
+      "slippage_usd": 3.82,
+      "realized_pnl_usd": 3338.41,
+      "tax_usd": 500.76
+    },
+    {
+      "date": "2025-01-15",
+      "side": "BUY",
+      "ticker": "COST",
+      "shares": 0.785017,
+      "gross_usd": 697.73,
+      "commission_usd": 1.05,
+      "vat_usd": 0.07,
+      "slippage_usd": 0.35,
+      "realized_pnl_usd": 0.0,
+      "tax_usd": 0.0
+    },
+    {
+      "date": "2025-01-15",
+      "side": "BUY",
+      "ticker": "LIN",
+      "shares": 12.481944,
+      "gross_usd": 5206.29,
+      "commission_usd": 7.81,
+      "vat_usd": 0.55,
+      "slippage_usd": 2.6,
+      "realized_pnl_usd": 0.0,
+      "tax_usd": 0.0
+    }
+  ],
+  "shadow_trade_log": [
+    {
+      "date": "2023-06-30",
+      "side": "BUY",
+      "ticker": "BRK-B",
+      "shares": 43.966287,
+      "gross_usd": 15000.0,
+      "commission_usd": 22.5,
+      "vat_usd": 1.58,
+      "slippage_usd": 7.5,
+      "realized_pnl_usd": 0.0,
+      "tax_usd": 0.0
+    },
+    {
+      "date": "2023-06-30",
+      "side": "BUY",
+      "ticker": "COST",
+      "shares": 39.854826,
+      "gross_usd": 20000.0,
+      "commission_usd": 30.0,
+      "vat_usd": 2.1,
+      "slippage_usd": 10.0,
+      "realized_pnl_usd": 0.0,
+      "tax_usd": 0.0
+    },
+    {
+      "date": "2023-06-30",
+      "side": "BUY",
+      "ticker": "LIN",
+      "shares": 82.284993,
+      "gross_usd": 30000.0,
+      "commission_usd": 45.0,
+      "vat_usd": 3.15,
+      "slippage_usd": 14.99,
+      "realized_pnl_usd": 0.0,
+      "tax_usd": 0.0
+    },
+    {
+      "date": "2023-06-30",
+      "side": "BUY",
+      "ticker": "WMT",
+      "shares": 494.916503,
+      "gross_usd": 25000.0,
+      "commission_usd": 37.5,
+      "vat_usd": 2.63,
+      "slippage_usd": 12.49,
+      "realized_pnl_usd": 0.0,
+      "tax_usd": 0.0
+    }
+  ],
+  "active_totals": {
+    "commission_usd": 174.92,
+    "vat_usd": 12.24,
+    "slippage_usd": 58.05,
+    "tax_usd": 933.31,
+    "turnover_usd": 116142.99
+  },
+  "monte_carlo_report_path": "data\\monte_carlo\\session_20261214_213154_mc_report.json",
+  "monte_carlo_headline": {
+    "return_percentile": 79.06,
+    "return_p_value": 0.20948,
+    "sharpe_percentile": 95.61,
+    "passed_strict_skill_gate": false,
+    "skill_grade": "B \u2014 Upper Quartile (Promising Edge, Not Yet Significant)"
+  }
+}
