@@ -1,0 +1,386 @@
+{
+  "session_id": "session_20261214_211905",
+  "player_name": "PM_Candidate_01",
+  "deck_id": "deck_manual_easy_20261214_210720",
+  "difficulty_tier": "easy",
+  "friction_config": {
+    "initial_cash": 100000.0,
+    "commission_rate": 0.0015,
+    "min_commission_usd": 1.0,
+    "platform_vat_rate": 0.07,
+    "slippage_bps": 5.0,
+    "short_term_tax_rate": 0.2,
+    "long_term_tax_rate": 0.15
+  },
+  "card_to_ticker": {
+    "CARD_001": "LIN",
+    "CARD_002": "BRK-B",
+    "CARD_003": "BA",
+    "CARD_004": "BAC",
+    "CARD_005": "COST",
+    "CARD_006": "WMT"
+  },
+  "decisions": [
+    {
+      "round": 1,
+      "date": "2023-06-30",
+      "card_weights": {
+        "CARD_001": 0.35,
+        "CARD_003": 0.2,
+        "CARD_004": 0.1,
+        "CARD_005": 0.15,
+        "CARD_006": 0.1
+      },
+      "rationale": "Round 1 allocation decision.",
+      "active_equity_usd": 99810.57,
+      "shadow_equity_usd": 99810.57
+    },
+    {
+      "round": 2,
+      "date": "2024-06-30",
+      "card_weights": {
+        "CARD_001": 0.35,
+        "CARD_003": 0.25,
+        "CARD_004": 0.1,
+        "CARD_005": 0.15,
+        "CARD_006": 0.1
+      },
+      "rationale": "Round 2 allocation decision.",
+      "active_equity_usd": 119054.0,
+      "shadow_equity_usd": 119617.81
+    },
+    {
+      "round": 3,
+      "date": "2025-01-15",
+      "card_weights": {
+        "CARD_001": 0.1,
+        "CARD_003": 0.65,
+        "CARD_004": 0.05,
+        "CARD_005": 0.05,
+        "CARD_006": 0.05
+      },
+      "rationale": "Round 3 allocation decision.",
+      "active_equity_usd": 121096.27,
+      "shadow_equity_usd": 127029.19
+    }
+  ],
+  "active_equity_history": [
+    {
+      "date": "2023-06-30",
+      "cash_usd": 9855.55,
+      "holdings_usd": 89955.02,
+      "total_equity_usd": 99810.57,
+      "net_return_pct": -0.19,
+      "cum_friction_and_tax_usd": 189.43
+    },
+    {
+      "date": "2024-06-30",
+      "cash_usd": 5423.95,
+      "holdings_usd": 113630.04,
+      "total_equity_usd": 119054.0,
+      "net_return_pct": 19.05,
+      "cum_friction_and_tax_usd": 753.24
+    },
+    {
+      "date": "2025-01-15",
+      "cash_usd": 9607.36,
+      "holdings_usd": 111488.91,
+      "total_equity_usd": 121096.27,
+      "net_return_pct": 21.1,
+      "cum_friction_and_tax_usd": 3563.1
+    },
+    {
+      "date": "2025-06-30",
+      "cash_usd": 9607.36,
+      "holdings_usd": 134798.81,
+      "total_equity_usd": 144406.17,
+      "net_return_pct": 44.41,
+      "cum_friction_and_tax_usd": 3563.1
+    }
+  ],
+  "shadow_equity_history": [
+    {
+      "date": "2023-06-30",
+      "cash_usd": 9855.55,
+      "holdings_usd": 89955.02,
+      "total_equity_usd": 99810.57,
+      "net_return_pct": -0.19,
+      "cum_friction_and_tax_usd": 189.43
+    },
+    {
+      "date": "2024-06-30",
+      "cash_usd": 9855.55,
+      "holdings_usd": 109762.26,
+      "total_equity_usd": 119617.81,
+      "net_return_pct": 19.62,
+      "cum_friction_and_tax_usd": 189.43
+    },
+    {
+      "date": "2025-01-15",
+      "cash_usd": 9855.55,
+      "holdings_usd": 117173.64,
+      "total_equity_usd": 127029.19,
+      "net_return_pct": 27.03,
+      "cum_friction_and_tax_usd": 189.43
+    },
+    {
+      "date": "2025-06-30",
+      "cash_usd": 9855.55,
+      "holdings_usd": 129034.92,
+      "total_equity_usd": 138890.47,
+      "net_return_pct": 38.89,
+      "cum_friction_and_tax_usd": 189.43
+    }
+  ],
+  "active_trade_log": [
+    {
+      "date": "2023-06-30",
+      "side": "BUY",
+      "ticker": "BA",
+      "shares": 94.667573,
+      "gross_usd": 20000.0,
+      "commission_usd": 30.0,
+      "vat_usd": 2.1,
+      "slippage_usd": 10.0,
+      "realized_pnl_usd": 0.0,
+      "tax_usd": 0.0
+    },
+    {
+      "date": "2023-06-30",
+      "side": "BUY",
+      "ticker": "BAC",
+      "shares": 380.024486,
+      "gross_usd": 10000.0,
+      "commission_usd": 15.0,
+      "vat_usd": 1.05,
+      "slippage_usd": 5.0,
+      "realized_pnl_usd": 0.0,
+      "tax_usd": 0.0
+    },
+    {
+      "date": "2023-06-30",
+      "side": "BUY",
+      "ticker": "COST",
+      "shares": 29.89112,
+      "gross_usd": 15000.0,
+      "commission_usd": 22.5,
+      "vat_usd": 1.58,
+      "slippage_usd": 7.5,
+      "realized_pnl_usd": 0.0,
+      "tax_usd": 0.0
+    },
+    {
+      "date": "2023-06-30",
+      "side": "BUY",
+      "ticker": "LIN",
+      "shares": 95.999158,
+      "gross_usd": 35000.0,
+      "commission_usd": 52.5,
+      "vat_usd": 3.68,
+      "slippage_usd": 17.49,
+      "realized_pnl_usd": 0.0,
+      "tax_usd": 0.0
+    },
+    {
+      "date": "2023-06-30",
+      "side": "BUY",
+      "ticker": "WMT",
+      "shares": 197.966601,
+      "gross_usd": 10000.0,
+      "commission_usd": 15.0,
+      "vat_usd": 1.05,
+      "slippage_usd": 5.0,
+      "realized_pnl_usd": 0.0,
+      "tax_usd": 0.0
+    },
+    {
+      "date": "2024-06-30",
+      "side": "SELL",
+      "ticker": "BAC",
+      "shares": 61.413446,
+      "gross_usd": 2304.52,
+      "commission_usd": 3.46,
+      "vat_usd": 0.24,
+      "slippage_usd": 1.15,
+      "realized_pnl_usd": 688.49,
+      "tax_usd": 103.27
+    },
+    {
+      "date": "2024-06-30",
+      "side": "SELL",
+      "ticker": "COST",
+      "shares": 7.886484,
+      "gross_usd": 6427.46,
+      "commission_usd": 9.64,
+      "vat_usd": 0.67,
+      "slippage_usd": 3.22,
+      "realized_pnl_usd": 2469.85,
+      "tax_usd": 370.48
+    },
+    {
+      "date": "2024-06-30",
+      "side": "SELL",
+      "ticker": "WMT",
+      "shares": 17.207714,
+      "gross_usd": 1138.16,
+      "commission_usd": 1.71,
+      "vat_usd": 0.12,
+      "slippage_usd": 0.57,
+      "realized_pnl_usd": 268.93,
+      "tax_usd": 40.34
+    },
+    {
+      "date": "2024-06-30",
+      "side": "BUY",
+      "ticker": "BA",
+      "shares": 69.598778,
+      "gross_usd": 12674.01,
+      "commission_usd": 19.01,
+      "vat_usd": 1.33,
+      "slippage_usd": 6.33,
+      "realized_pnl_usd": 0.0,
+      "tax_usd": 0.0
+    },
+    {
+      "date": "2024-06-30",
+      "side": "BUY",
+      "ticker": "LIN",
+      "shares": 2.530425,
+      "gross_usd": 1075.73,
+      "commission_usd": 1.61,
+      "vat_usd": 0.11,
+      "slippage_usd": 0.54,
+      "realized_pnl_usd": 0.0,
+      "tax_usd": 0.0
+    },
+    {
+      "date": "2025-01-15",
+      "side": "SELL",
+      "ticker": "BAC",
+      "shares": 180.943641,
+      "gross_usd": 8138.75,
+      "commission_usd": 12.21,
+      "vat_usd": 0.85,
+      "slippage_usd": 4.07,
+      "realized_pnl_usd": 3377.38,
+      "tax_usd": 506.61
+    },
+    {
+      "date": "2025-01-15",
+      "side": "SELL",
+      "ticker": "COST",
+      "shares": 15.030792,
+      "gross_usd": 13346.13,
+      "commission_usd": 20.02,
+      "vat_usd": 1.4,
+      "slippage_usd": 6.68,
+      "realized_pnl_usd": 5803.35,
+      "tax_usd": 870.5
+    },
+    {
+      "date": "2025-01-15",
+      "side": "SELL",
+      "ticker": "LIN",
+      "shares": 68.808568,
+      "gross_usd": 28671.77,
+      "commission_usd": 43.01,
+      "vat_usd": 3.01,
+      "slippage_usd": 14.34,
+      "realized_pnl_usd": 3585.09,
+      "tax_usd": 537.76
+    },
+    {
+      "date": "2025-01-15",
+      "side": "SELL",
+      "ticker": "WMT",
+      "shares": 111.709288,
+      "gross_usd": 10017.83,
+      "commission_usd": 15.03,
+      "vat_usd": 1.05,
+      "slippage_usd": 5.01,
+      "realized_pnl_usd": 4375.0,
+      "tax_usd": 656.25
+    },
+    {
+      "date": "2025-01-15",
+      "side": "BUY",
+      "ticker": "BA",
+      "shares": 320.164342,
+      "gross_usd": 53237.92,
+      "commission_usd": 79.86,
+      "vat_usd": 5.59,
+      "slippage_usd": 26.61,
+      "realized_pnl_usd": 0.0,
+      "tax_usd": 0.0
+    }
+  ],
+  "shadow_trade_log": [
+    {
+      "date": "2023-06-30",
+      "side": "BUY",
+      "ticker": "BA",
+      "shares": 94.667573,
+      "gross_usd": 20000.0,
+      "commission_usd": 30.0,
+      "vat_usd": 2.1,
+      "slippage_usd": 10.0,
+      "realized_pnl_usd": 0.0,
+      "tax_usd": 0.0
+    },
+    {
+      "date": "2023-06-30",
+      "side": "BUY",
+      "ticker": "BAC",
+      "shares": 380.024486,
+      "gross_usd": 10000.0,
+      "commission_usd": 15.0,
+      "vat_usd": 1.05,
+      "slippage_usd": 5.0,
+      "realized_pnl_usd": 0.0,
+      "tax_usd": 0.0
+    },
+    {
+      "date": "2023-06-30",
+      "side": "BUY",
+      "ticker": "COST",
+      "shares": 29.89112,
+      "gross_usd": 15000.0,
+      "commission_usd": 22.5,
+      "vat_usd": 1.58,
+      "slippage_usd": 7.5,
+      "realized_pnl_usd": 0.0,
+      "tax_usd": 0.0
+    },
+    {
+      "date": "2023-06-30",
+      "side": "BUY",
+      "ticker": "LIN",
+      "shares": 95.999158,
+      "gross_usd": 35000.0,
+      "commission_usd": 52.5,
+      "vat_usd": 3.68,
+      "slippage_usd": 17.49,
+      "realized_pnl_usd": 0.0,
+      "tax_usd": 0.0
+    },
+    {
+      "date": "2023-06-30",
+      "side": "BUY",
+      "ticker": "WMT",
+      "shares": 197.966601,
+      "gross_usd": 10000.0,
+      "commission_usd": 15.0,
+      "vat_usd": 1.05,
+      "slippage_usd": 5.0,
+      "realized_pnl_usd": 0.0,
+      "tax_usd": 0.0
+    }
+  ],
+  "active_totals": {
+    "commission_usd": 340.55,
+    "vat_usd": 23.84,
+    "slippage_usd": 113.49,
+    "tax_usd": 3085.21,
+    "turnover_usd": 227032.27
+  }
+}
