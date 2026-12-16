@@ -1,4 +1,33 @@
 {
-  "played_cases": [],
-  "weakness_tags": []
+  "played_cases": [
+    {
+      "ticker": "LIN",
+      "as_of_date": "2025-06-30",
+      "session_id": "session_20261214_213154",
+      "logged_at": "2026-12-16T08:35:34"
+    },
+    {
+      "ticker": "BRK-B",
+      "as_of_date": "2025-06-30",
+      "session_id": "session_20261214_213154",
+      "logged_at": "2026-12-16T08:35:34"
+    },
+    {
+      "ticker": "COST",
+      "as_of_date": "2025-06-30",
+      "session_id": "session_20261214_213154",
+      "logged_at": "2026-12-16T08:35:34"
+    },
+    {
+      "ticker": "WMT",
+      "as_of_date": "2025-06-30",
+      "session_id": "session_20261214_213154",
+      "logged_at": "2026-12-16T08:35:34"
+    }
+  ],
+  "weakness_tags": [
+    "DISPOSITION_EFFECT",
+    "OVERTRADING_DRAG",
+    "SECTOR_CONCENTRATION"
+  ]
 }
