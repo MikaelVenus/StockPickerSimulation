@@ -221,3 +221,20 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+# StockPickerSimulation - Generated Pipeline Data
+data/processed/
+data/ledgers/
+data/sessions/
+data/played_history.json
+prompts/
+
+# Optional: Uncomment if you also want to exclude decks & manual CSVs
+data/decks/
+data/manual_sheets/
+
+# Extra Secrets & OS Junk
+.env.*
+.DS_Store
+Thumbs.db
