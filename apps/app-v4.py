@@ -105,7 +105,7 @@ st.markdown("""
     .jump-down { background: #4c0519; color: #fb7185; border-color: #f43f5e; }
     .jump-flat { background: #1e293b; color: #cbd5e1; border-color: #64748b; }
 
-    /* Stat Grid inside Pixel Card */
+    /* Stat Grid inside Pixel Card (all stats always preserved) */
     .stat-box {
         background: #0d1224;
         border: 2px solid #2b3560;
@@ -141,63 +141,29 @@ st.markdown("""
         color: #ffd166;
     }
 
-    /* Upgraded 4-Tile Performance HUD */
-    .perf-grid {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 12px;
-        margin-bottom: 16px;
-    }
-    .perf-tile {
+    /* Retro HUD Bar */
+    .hud-bar {
         background: #141a33;
-        border: 3px solid #2b3560;
-        box-shadow: 5px 5px 0px #000000;
-        padding: 12px 14px;
-    }
-    .perf-tile-cyan  { border-color: #00f5d4; }
-    .perf-tile-gold  { border-color: #ffd166; }
-    .perf-tile-red   { border-color: #ef476f; }
-    .perf-tile-green { border-color: #06d6a0; }
-    .perf-label {
-        font-family: 'Press Start 2P', monospace;
-        font-size: 0.54rem;
-        color: #94a3b8;
-        margin-bottom: 6px;
-    }
-    .perf-main {
-        font-family: 'Press Start 2P', monospace;
-        font-size: 0.92rem;
-        color: #ffffff;
-        text-shadow: 2px 2px 0px #000;
-        margin-bottom: 5px;
-    }
-    .perf-sub {
-        font-family: 'VT323', monospace;
-        font-size: 1.08rem;
-        color: #cbd5e1;
-    }
-    .perf-pos { color: #06d6a0; font-weight: bold; }
-    .perf-neg { color: #ef476f; font-weight: bold; }
-
-    /* Clean HTML Bottom Allocation Bar (Zero LaTeX bugs) */
-    .alloc-status-bar {
-        background: #141a33;
-        border: 3px solid #00bbf9;
-        box-shadow: 4px 4px 0px #000;
-        padding: 10px 14px;
-        font-family: 'VT323', monospace;
-        font-size: 1.2rem;
-        color: #e6f1ff;
+        border: 4px solid #00f5d4;
+        box-shadow: 6px 6px 0px #000000;
+        padding: 12px 16px;
+        margin-bottom: 18px;
         display: flex;
-        justify-content: space-between;
-        align-items: center;
         flex-wrap: wrap;
-        gap: 10px;
+        justify-content: space-between;
+        gap: 12px;
     }
-    .alloc-status-err {
-        background: #3b0a1a;
-        border-color: #ef476f;
-        color: #fecdd3;
+    .hud-item {
+        font-family: 'Press Start 2P', monospace;
+        font-size: 0.62rem;
+        color: #8b9dc3;
+    }
+    .hud-val {
+        display: block;
+        margin-top: 6px;
+        font-size: 0.88rem;
+        color: #ffd166;
+        text-shadow: 2px 2px 0px #000;
     }
 
     /* Industry Sprite Tile */
@@ -312,6 +278,7 @@ SECTOR_SPRITES_8X8 = {
     ],
 }
 
+# Maps yfinance aliases, Sector ETFs, Sub-Industry keywords, and common tickers to canonical GICS sectors
 SECTOR_ALIASES = {
     "information technology": "Information Technology",
     "technology": "Information Technology",
@@ -338,10 +305,17 @@ SECTOR_ALIASES = {
 }
 
 ETF_TO_SECTOR = {
-    "XLK": "Information Technology", "XLP": "Consumer Staples", "XLF": "Financials",
-    "XLE": "Energy", "XLB": "Materials", "XLI": "Industrials",
-    "XLRE": "Real Estate", "XLC": "Communication Services", "XLV": "Health Care",
-    "XLY": "Consumer Discretionary", "XLU": "Utilities",
+    "XLK": "Information Technology",
+    "XLP": "Consumer Staples",
+    "XLF": "Financials",
+    "XLE": "Energy",
+    "XLB": "Materials",
+    "XLI": "Industrials",
+    "XLRE": "Real Estate",
+    "XLC": "Communication Services",
+    "XLV": "Health Care",
+    "XLY": "Consumer Discretionary",
+    "XLU": "Utilities",
 }
 
 SUB_INDUSTRY_KEYWORDS = [
@@ -384,6 +358,10 @@ TICKER_TO_SECTOR_FALLBACK = {
 
 
 def resolve_card_sector(card: dict) -> str:
+    """
+    Determines the true canonical GICS sector for any card (local or demo),
+    so cards never fall back to '?' MYSTERY CORP when sector is 'Diversified' or a yfinance alias.
+    """
     prof = card.get("card_profile", {})
     meta = card.get("hidden_metadata", {})
 
@@ -391,16 +369,19 @@ def resolve_card_sector(card: dict) -> str:
     if raw_sec in SECTOR_ALIASES:
         return SECTOR_ALIASES[raw_sec]
 
+    # Try Sector ETF from hidden metadata (e.g. XLK, XLF, XLB)
     etf = str(meta.get("sector_etf", "") or "").strip().upper()
     if etf in ETF_TO_SECTOR:
         return ETF_TO_SECTOR[etf]
 
+    # Try Sub-Industry keyword match (e.g. "Industrial Gases" -> Materials)
     sub = str(prof.get("sub_industry", "") or "").strip().lower()
     if sub:
         for canonical_sec, keywords in SUB_INDUSTRY_KEYWORDS:
             if any(kw in sub for kw in keywords):
                 return canonical_sec
 
+    # Final silent fallback via hidden ticker map (never reveals ticker/name on card)
     tkr = str(meta.get("ticker", "") or "").strip().upper()
     if tkr in TICKER_TO_SECTOR_FALLBACK:
         return TICKER_TO_SECTOR_FALLBACK[tkr]
@@ -457,6 +438,7 @@ def shorten_cap_tier(raw_cap: str) -> str:
 # GREEN-TO-RED COLOR GRID STYLER FOR RETURN TABLES
 # ==============================================================================
 def style_return_color_grid(df: pd.DataFrame, cols: List[str]):
+    """Applies a smooth green (positive) to red (negative) heatmap color grid to return columns."""
     valid_cols = [c for c in cols if c in df.columns]
     if df.empty or not valid_cols:
         return df
@@ -492,23 +474,39 @@ def render_pixel_card_html(
     cards_per_row: int = 5,
     last_jump_pct: Optional[float] = None,
 ) -> str:
+    """
+    Renders a pixel trading card showing the true industry pixel logo and
+    ALL financial stats (Size, P/E, PEG, D/E, FCF, ROE, 1Y & 3Y Stock vs Sector)
+    at every grid density from 4 to 10 cards per row.
+    """
     cid = c["hidden_metadata"]["card_id"]
     prof = c["card_profile"]
     fund = c["pit_fundamentals"]
     tr = c["trailing_growth_pct"]
     narr = c["ai_narrative"]
 
+    # Always resolve the real GICS sector so the true industry logo shows!
     sector = resolve_card_sector(c)
     pop = int(prof.get("popularity_score", 50))
     rarity_cls, badge_cls, rarity_lbl = get_rarity_style(pop)
     pal = SECTOR_PALETTES.get(sector, SECTOR_PALETTES["Diversified"])
 
+    # Responsive typography & sprite sizing so ALL stats stay visible even at 8-10 cards/row
     if cards_per_row <= 5:
-        sprite_size, title_fs, stat_fs, pad_css = 54, "0.64rem", "0.98rem", "9px 8px"
+        sprite_size = 54
+        title_fs = "0.64rem"
+        stat_fs = "0.98rem"
+        pad_css = "9px 8px"
     elif cards_per_row <= 7:
-        sprite_size, title_fs, stat_fs, pad_css = 46, "0.55rem", "0.88rem", "7px 6px"
+        sprite_size = 46
+        title_fs = "0.55rem"
+        stat_fs = "0.88rem"
+        pad_css = "7px 6px"
     else:
-        sprite_size, title_fs, stat_fs, pad_css = 40, "0.48rem", "0.80rem", "6px 5px"
+        sprite_size = 40
+        title_fs = "0.48rem"
+        stat_fs = "0.80rem"
+        pad_css = "6px 5px"
 
     sprite_src = make_sector_pixel_svg_b64(sector, size=sprite_size)
 
@@ -815,11 +813,7 @@ class PortfolioLedger:
                 self.total_commission_paid + self.total_vat_paid + self.total_slippage_cost + self.total_tax_paid, 2
             ),
         }
-        # Avoid duplicate date entries if mark_to_market is called twice on same date
-        if self.equity_history and self.equity_history[-1]["date"] == as_of_date:
-            self.equity_history[-1] = snap
-        else:
-            self.equity_history.append(snap)
+        self.equity_history.append(snap)
         return snap
 
 
@@ -915,7 +909,8 @@ def build_builtin_demo_data():
 
 
 def try_load_local_project_data():
-    root = Path.cwd()
+    #root = Path.cwd()
+    root = Path(__file__).resolve().parent.parent
     if not (root / "data").exists() and (root.parent / "data").exists():
         root = root.parent
     prices_path = root / "data" / "processed" / "prices_daily.parquet"
@@ -950,96 +945,6 @@ def try_load_local_project_data():
     if spy_series is None:
         spy_series = pd.Series([443.0, 476.0, 544.0, 592.0, 618.0], index=pd.to_datetime(ROUND_DATES))
     return deck, price_map, spy_series, latest_path.name
-
-
-# ==============================================================================
-# CHARTS: ALLOCATION PIE CHART & STAGE-BY-STAGE ASSET PERFORMANCE CHART
-# ==============================================================================
-def build_allocation_pie_chart(
-    weights_pct: Dict[str, int],
-    card_lookup: dict,
-    curr_eq: float,
-    reveal: bool = False,
-    title: str = "PORTFOLIO ALLOCATION (LIVE)",
-) -> go.Figure:
-    labels, values = [], []
-    total_w = 0
-    for tkr, w in weights_pct.items():
-        if w > 0:
-            meta = card_lookup.get(tkr, {})
-            lbl = f"{tkr} ({meta.get('card_id', '')})" if reveal else f"{meta.get('card_id', tkr)} ({meta.get('sector', '')[:12]})"
-            labels.append(lbl)
-            values.append(round(curr_eq * (w / 100.0), 2))
-            total_w += w
-    cash_w = max(0, 100 - total_w)
-    if cash_w > 0 or not values:
-        labels.append("Cash Reserve")
-        values.append(round(curr_eq * (cash_w / 100.0), 2) if values else round(curr_eq, 2))
-
-    fig = px.pie(
-        names=labels,
-        values=values,
-        hole=0.45,
-        title=title,
-        color_discrete_sequence=["#00f5d4", "#ffd166", "#ff6b9d", "#00bbf9", "#b565ff", "#06d6a0", "#ff7b00", "#94a3b8"],
-    )
-    fig.update_traces(textposition="inside", textinfo="percent+label", hovertemplate="%{label}<br>$%{value:,.0f} (%{percent})<extra></extra>")
-    fig.update_layout(
-        template="plotly_dark",
-        paper_bgcolor="#151b33",
-        plot_bgcolor="#0d1224",
-        height=330,
-        margin=dict(t=42, b=16, l=16, r=16),
-        showlegend=False,
-    )
-    return fig
-
-
-def build_stage_asset_performance_chart(
-    cards: List[dict],
-    ledger: PortfolioLedger,
-    up_to_round_idx: int,
-    reveal: bool = False,
-    held_only_tickers: Optional[set] = None,
-) -> go.Figure:
-    """
-    Plots cumulative return (%) of each asset across every completed stage
-    so the player can see exactly how each asset performed stage-by-stage.
-    """
-    dates = ROUND_DATES[: up_to_round_idx + 1]
-    stage_labels = [f"Stage {i+1}\n({d})" for i, d in enumerate(dates)]
-
-    fig = go.Figure()
-    for c in cards:
-        tkr = c["hidden_metadata"]["ticker"]
-        if held_only_tickers and tkr not in held_only_tickers:
-            continue
-        cid = c["hidden_metadata"]["card_id"]
-        p0 = ledger.get_price(tkr, dates[0])
-        rets = [round((ledger.get_price(tkr, d) / p0 - 1.0) * 100.0, 2) if p0 > 0 else 0.0 for d in dates]
-        label = f"{tkr} ({cid})" if reveal else cid
-        fig.add_trace(go.Scatter(
-            x=stage_labels,
-            y=rets,
-            mode="lines+markers",
-            name=label,
-            line=dict(width=2.5),
-            marker=dict(size=7),
-        ))
-
-    fig.add_hline(y=0, line_dash="dot", line_color="#64748b")
-    fig.update_layout(
-        title="ASSET PERFORMANCE BY STAGE (CUMULATIVE RETURN %)",
-        xaxis_title="Game Stage",
-        yaxis_title="Cumulative Return (%)",
-        template="plotly_dark",
-        paper_bgcolor="#151b33",
-        plot_bgcolor="#0d1224",
-        height=330,
-        margin=dict(t=42, b=24, l=36, r=16),
-        legend=dict(orientation="h", yanchor="bottom", y=-0.32, xanchor="center", x=0.5),
-    )
-    return fig
 
 
 # ==============================================================================
@@ -1115,7 +1020,7 @@ local_bundle = try_load_local_project_data()
 
 with st.sidebar:
     st.markdown("## 🕹️ ARCADE MENU")
-    st.caption("THE BLIND TIME-MACHINE // v3.3")
+    st.caption("THE BLIND TIME-MACHINE // v3.2")
 
     source_options = ["Built-in Demo Deck (10 Cards)"]
     if local_bundle is not None:
@@ -1216,7 +1121,7 @@ card_lookup = {
 }
 
 # ==============================================================================
-# FINAL SCREEN: THE BIG REVEAL, STAGE CHARTS & COLOR-GRID RETURN TABLES
+# FINAL SCREEN: THE BIG REVEAL & COLOR-GRID RETURN TABLES
 # ==============================================================================
 if st.session_state.get("game_finished", False):
     end_date = ROUND_DATES[-1]
@@ -1239,31 +1144,15 @@ if st.session_state.get("game_finished", False):
     rank_grade = "S-RANK (SKILL!)" if pct_rank >= 95 else ("A-RANK" if pct_rank >= 75 else ("B-RANK" if pct_rank >= 50 else "C-RANK"))
 
     st.markdown(f"""
-    <div class="perf-grid">
-        <div class="perf-tile perf-tile-cyan">
-            <div class="perf-label">PLAYER NET RETURN</div>
-            <div class="perf-main">{act_ret:+.2f}%</div>
-            <div class="perf-sub">Ending: <b>${act_eq:,.0f}</b> (Start: ${init_c:,.0f})</div>
-        </div>
-        <div class="perf-tile perf-tile-gold">
-            <div class="perf-label">DO NOTHING SHADOW</div>
-            <div class="perf-main">{shd_ret:+.2f}%</div>
-            <div class="perf-sub">Active Delta: <span class="{'perf-pos' if act_ret >= shd_ret else 'perf-neg'}">{act_ret - shd_ret:+.2f}%</span></div>
-        </div>
-        <div class="perf-tile perf-tile-green">
-            <div class="perf-label">S&amp;P 500 (SPY)</div>
-            <div class="perf-main">{spy_ret:+.2f}%</div>
-            <div class="perf-sub">Alpha vs SPY: <span class="{'perf-pos' if act_ret >= spy_ret else 'perf-neg'}">{act_ret - spy_ret:+.2f}%</span></div>
-        </div>
-        <div class="perf-tile perf-tile-red">
-            <div class="perf-label">MONTE CARLO RANK</div>
-            <div class="perf-main">{pct_rank:.1f}th %ILE</div>
-            <div class="perf-sub"><b>{rank_grade}</b> (Top 5%: {top5_cut:+.1f}%)</div>
-        </div>
+    <div class="hud-bar">
+        <div class="hud-item">PLAYER NET RETURN<span class="hud-val">{act_ret:+.2f}% (${act_eq:,.0f})</span></div>
+        <div class="hud-item">DO NOTHING SHADOW<span class="hud-val">{shd_ret:+.2f}% (Δ {act_ret - shd_ret:+.2f}%)</span></div>
+        <div class="hud-item">S&amp;P 500 (SPY)<span class="hud-val">{spy_ret:+.2f}% (α {act_ret - spy_ret:+.2f}%)</span></div>
+        <div class="hud-item">LUCK TEST RANK<span class="hud-val">{pct_rank:.1f}th %ILE // {rank_grade}</span></div>
     </div>
     """, unsafe_allow_html=True)
 
-    tab1, tab2, tab3 = st.tabs(["📊 EQUITY, STAGE & LUCK CHARTS", "🎭 IDENTITY UNMASKING (COLOR GRID)", "🧠 BEHAVIORAL & FEE LOG"])
+    tab1, tab2, tab3 = st.tabs(["📊 EQUITY & LUCK BOSS", "🎭 IDENTITY UNMASKING (COLOR GRID)", "🧠 BEHAVIORAL & FEE LOG"])
 
     with tab1:
         col_l, col_r = st.columns(2)
@@ -1275,10 +1164,10 @@ if st.session_state.get("game_finished", False):
             })
             fig_eq = px.line(
                 eq_df, x="Date", y=["Active Player ($)", "Do Nothing Shadow ($)"],
-                markers=True, title="PORTFOLIO EQUITY CURVE (NET OF FEES & TAX)",
+                markers=True, title="EQUITY CURVE (NET OF FEES & TAX)",
                 color_discrete_sequence=["#00f5d4", "#ffd166"],
             )
-            fig_eq.update_layout(template="plotly_dark", paper_bgcolor="#151b33", plot_bgcolor="#0d1224", height=340)
+            fig_eq.update_layout(template="plotly_dark", paper_bgcolor="#151b33", plot_bgcolor="#0d1224")
             st.plotly_chart(fig_eq, use_container_width=True)
 
         with col_r:
@@ -1289,23 +1178,9 @@ if st.session_state.get("game_finished", False):
             fig_mc.update_layout(
                 title="MONTE CARLO LUCK TEST (1,000 RANDOM RUNS)",
                 xaxis_title="2-Year Return (%)", yaxis_title="Count",
-                template="plotly_dark", paper_bgcolor="#151b33", plot_bgcolor="#0d1224", height=340,
+                template="plotly_dark", paper_bgcolor="#151b33", plot_bgcolor="#0d1224",
             )
             st.plotly_chart(fig_mc, use_container_width=True)
-
-        # Stage-by-Stage Asset Performance + Final Allocation Pie
-        p_col1, p_col2 = st.columns([2, 1])
-        with p_col1:
-            fig_stage = build_stage_asset_performance_chart(cards, active_ledger, len(ROUND_DATES) - 1, reveal=True)
-            st.plotly_chart(fig_stage, use_container_width=True)
-        with p_col2:
-            final_weights = {}
-            for t in all_tickers:
-                val = active_ledger.get_position_shares(t) * active_ledger.get_price(t, end_date)
-                if val > 1.0 and act_eq > 0:
-                    final_weights[t] = int(round(val / act_eq * 100.0))
-            fig_pie_final = build_allocation_pie_chart(final_weights, card_lookup, act_eq, reveal=True, title="FINAL PORTFOLIO ALLOCATION")
-            st.plotly_chart(fig_pie_final, use_container_width=True)
 
     with tab2:
         st.markdown("### UNMASKED COMPANY IDENTITIES — GREEN-TO-RED RETURN GRID")
@@ -1381,61 +1256,28 @@ if st.session_state.get("game_finished", False):
 
 
 # ==============================================================================
-# ACTIVE GAMEPLAY BOARD (CLEAR 4-TILE HUD + PIE & STAGE CHARTS + 4-10 CARDS/ROW)
+# ACTIVE GAMEPLAY BOARD (PIXEL HUD + COLOR GRID + FULL STATS AT 4-10 PER ROW)
 # ==============================================================================
 curr_date = ROUND_DATES[round_idx]
 prev_date = ROUND_DATES[round_idx - 1] if round_idx > 0 else None
 total_rounds = len(ROUND_DATES) - 1
 curr_eq = active_ledger.total_equity(curr_date)
-init_c = active_ledger.config.initial_cash
-curr_pnl_usd = curr_eq - init_c
-curr_ret = (curr_eq / init_c - 1.0) * 100.0
-
-# Stage-over-stage portfolio change
-if prev_date is not None:
-    prev_eq = active_ledger.total_equity(prev_date)
-    stage_delta_pct = (curr_eq / prev_eq - 1.0) * 100.0 if prev_eq > 0 else 0.0
-    stage_delta_str = f'<span class="{"perf-pos" if stage_delta_pct >= 0 else "perf-neg"}">{"▲" if stage_delta_pct >= 0 else "▼"} {stage_delta_pct:+.2f}%</span> vs last stage'
-else:
-    stage_delta_str = "Round 1 — Starting Capital"
-
-invested_usd = max(0.0, curr_eq - active_ledger.cash)
-invested_pct = (invested_usd / curr_eq * 100.0) if curr_eq > 0 else 0.0
-cash_pct = 100.0 - invested_pct
-
-fees_vat_slip = active_ledger.total_commission_paid + active_ledger.total_vat_paid + active_ledger.total_slippage_cost
-total_drag = fees_vat_slip + active_ledger.total_tax_paid
+curr_ret = (curr_eq / active_ledger.config.initial_cash - 1.0) * 100.0
+curr_drag = active_ledger.total_commission_paid + active_ledger.total_vat_paid + active_ledger.total_slippage_cost + active_ledger.total_tax_paid
 
 st.markdown(f"# ⏳ STAGE {round_idx + 1}/{total_rounds} // DATE: {curr_date}")
 st.progress(round_idx / total_rounds)
 
-# Clear, Accurate 4-Tile Performance Card HUD
 st.markdown(f"""
-<div class="perf-grid">
-    <div class="perf-tile perf-tile-cyan">
-        <div class="perf-label">TOTAL PORTFOLIO VALUE</div>
-        <div class="perf-main">${curr_eq:,.2f}</div>
-        <div class="perf-sub">{stage_delta_str}</div>
-    </div>
-    <div class="perf-tile perf-tile-green">
-        <div class="perf-label">CUMULATIVE NET P&amp;L</div>
-        <div class="perf-main"><span class="{'perf-pos' if curr_ret >= 0 else 'perf-neg'}">{curr_ret:+.2f}%</span></div>
-        <div class="perf-sub">Net Gain: <span class="{'perf-pos' if curr_pnl_usd >= 0 else 'perf-neg'}">{curr_pnl_usd:+,.2f}</span></div>
-    </div>
-    <div class="perf-tile perf-tile-gold">
-        <div class="perf-label">STOCKS VS. CASH</div>
-        <div class="perf-main">${invested_usd:,.0f} / ${active_ledger.cash:,.0f}</div>
-        <div class="perf-sub">Invested: <b>{invested_pct:.0f}%</b> | Cash: <b>{cash_pct:.0f}%</b></div>
-    </div>
-    <div class="perf-tile perf-tile-red">
-        <div class="perf-label">FRICTION &amp; TAX DRAG</div>
-        <div class="perf-main">-${total_drag:,.2f}</div>
-        <div class="perf-sub">Fees/VAT: ${fees_vat_slip:,.0f} | Tax: ${active_ledger.total_tax_paid:,.0f} ({len(active_ledger.trade_log)} trades)</div>
-    </div>
+<div class="hud-bar">
+    <div class="hud-item">GOLD (EQUITY)<span class="hud-val">${curr_eq:,.2f} ({curr_ret:+.2f}%)</span></div>
+    <div class="hud-item">CASH RESERVE<span class="hud-val">${active_ledger.cash:,.2f}</span></div>
+    <div class="hud-item">FEE + VAT + TAX DMG<span class="hud-val">-${curr_drag:,.2f}</span></div>
+    <div class="hud-item">TRADES CAST<span class="hud-val">{len(active_ledger.trade_log)}</span></div>
 </div>
 """, unsafe_allow_html=True)
 
-# Color-Grid Inventory Table after each jump
+# Color-Grid Performance Table after each jump
 if round_idx > 0:
     with st.expander("🎒 CURRENT BLIND INVENTORY & LAST-JUMP RETURN GRID (GREEN → RED)", expanded=True):
         hold_df = active_ledger.get_holdings_df(curr_date, card_lookup, prev_date=prev_date, reveal=False)
@@ -1449,7 +1291,7 @@ if round_idx > 0:
             st.info("100% Cash — no active stock positions held.")
 
 st.markdown(f"## 🃏 BLIND COMPANY CARDS ({cards_per_row} PER ROW)")
-st.caption("Adjust each slider to set your target weight (%). Your live Allocation Pie Chart & Stage Performance Chart update below.")
+st.caption("Each card shows its resolved Industry Pixel Logo, ALL fundamental & trailing stats (1Y/3Y Stock vs Sector), Last-Jump %, and exact Cash ($) held.")
 
 target_weights_pct = {}
 
@@ -1460,6 +1302,7 @@ for i in range(0, len(cards), cards_per_row):
         tkr = c["hidden_metadata"]["ticker"]
         narr = c["ai_narrative"]
 
+        # Compute real stock increase/decrease from last jump
         last_jump_pct = None
         if prev_date is not None:
             p_prev = active_ledger.get_price(tkr, prev_date)
@@ -1489,72 +1332,21 @@ for i in range(0, len(cards), cards_per_row):
             )
             target_weights_pct[tkr] = w_val
 
+            # Show exact cash ($) held in this stock after slider adjustment
             alloc_usd = curr_eq * (w_val / 100.0)
             st.markdown(f'<div class="alloc-pill">💰 HOLD: <b>${alloc_usd:,.0f}</b></div>', unsafe_allow_html=True)
 
-# ==============================================================================
-# LIVE CHARTS SECTION: ALLOCATION PIE CHART + STAGE ASSET PERFORMANCE CHART
-# ==============================================================================
-st.divider()
-ch1, ch2 = st.columns([1, 1.5])
-with ch1:
-    fig_pie = build_allocation_pie_chart(
-        target_weights_pct, card_lookup, curr_eq, reveal=False, title="LIVE TARGET ALLOCATION (PIE CHART)"
-    )
-    st.plotly_chart(fig_pie, use_container_width=True)
-
-with ch2:
-    if round_idx == 0:
-        # On Round 1, show 1Y vs 3Y Trailing Growth comparison across cards to help decision-making
-        comp_rows = []
-        for c in cards:
-            comp_rows.append({
-                "Card ID": c["hidden_metadata"]["card_id"],
-                "1Y Return (%)": c["trailing_growth_pct"]["stock"].get("1Y") or 0.0,
-                "3Y Return (%)": c["trailing_growth_pct"]["stock"].get("3Y") or 0.0,
-            })
-        comp_df = pd.DataFrame(comp_rows)
-        fig_r1 = px.bar(
-            comp_df, x="Card ID", y=["1Y Return (%)", "3Y Return (%)"],
-            barmode="group", title="ROUND 1 PRE-ENTRY: TRAILING 1Y VS. 3Y GROWTH (%)",
-            color_discrete_sequence=["#00f5d4", "#ffd166"],
-        )
-        fig_r1.update_layout(template="plotly_dark", paper_bgcolor="#151b33", plot_bgcolor="#0d1224", height=330, margin=dict(t=42, b=24, l=36, r=16))
-        st.plotly_chart(fig_r1, use_container_width=True)
-    else:
-        held_set = {t for t in card_lookup if active_ledger.get_position_shares(t) > 1e-9}
-        filter_mode = st.radio("Stage Chart Scope:", ["All Cards", "My Held Cards Only"], horizontal=True, label_visibility="collapsed")
-        fig_stage_live = build_stage_asset_performance_chart(
-            cards, active_ledger, round_idx, reveal=False,
-            held_only_tickers=held_set if (filter_mode == "My Held Cards Only" and held_set) else None,
-        )
-        st.plotly_chart(fig_stage_live, use_container_width=True)
-
-# ==============================================================================
-# BOTTOM ALLOCATION STATUS BAR (PURE HTML — ZERO LATEX PARSING BUGS) & ACTIONS
-# ==============================================================================
 total_alloc = sum(target_weights_pct.values())
 cash_alloc = 100 - total_alloc
-deployed_usd = curr_eq * (total_alloc / 100.0)
 cash_usd_left = max(0.0, curr_eq * (cash_alloc / 100.0))
-
 st.divider()
-b1, b2, b3 = st.columns([2.2, 1, 1])
+
+b1, b2, b3 = st.columns([2, 1, 1])
 with b1:
     if total_alloc > 100:
-        st.markdown(f"""
-        <div class="alloc-status-bar alloc-status-err">
-            <span>⚠️ <b>OVER-ALLOCATED: {total_alloc}%</b></span>
-            <span>Reduce weights by <b>{total_alloc - 100}%</b> (Max 100%)</span>
-        </div>
-        """, unsafe_allow_html=True)
+        st.error(f"⚠️ OVER-ALLOCATED: {total_alloc}% (Must be ≤ 100%). Trim {total_alloc - 100}%.")
     else:
-        st.markdown(f"""
-        <div class="alloc-status-bar">
-            <span>⚔️ <b>DEPLOYED:</b> {total_alloc}% (<b>${deployed_usd:,.0f}</b>)</span>
-            <span>🛡️ <b>CASH LEFT:</b> {cash_alloc}% (<b>${cash_usd_left:,.0f}</b>)</span>
-        </div>
-        """, unsafe_allow_html=True)
+        st.info(f"⚔️ DEPLOYED: **{total_alloc}% (${curr_eq * total_alloc / 100.0:,.0f})** | 🛡️ CASH LEFT: **{cash_alloc}% (${cash_usd_left:,.0f})**")
 
 with b2:
     if st.button("🛡️ HOLD & JUMP ⏭️", disabled=(round_idx == 0), use_container_width=True):

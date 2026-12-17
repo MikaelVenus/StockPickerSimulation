@@ -12,6 +12,8 @@ import streamlit as st
 from dotenv import load_dotenv
 from pydantic import BaseModel, Field
 
+
+
 # ==============================================================================
 # PAGE CONFIG & RETRO 16-BIT ARCADE STYLING (MATCHES app-v5.py)
 # ==============================================================================
@@ -118,9 +120,11 @@ st.markdown("""
 # ==============================================================================
 # PATHS & NOTEBOOK 01 DATA LOADER
 # ==============================================================================
-load_dotenv()
+# load_dotenv()
 
-PROJECT_ROOT = Path("..").resolve() if Path.cwd().name == "notebooks" else Path.cwd()
+# PROJECT_ROOT = Path("..").resolve() if Path.cwd().name == "notebooks" else Path.cwd()
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+load_dotenv(dotenv_path=PROJECT_ROOT / ".env")
 DATA_DIR = PROJECT_ROOT / "data"
 DATA_PROCESSED = DATA_DIR / "processed"
 DECKS_DIR = DATA_DIR / "decks"
